@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Idiomas — FR · IT · DE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto+Mono:wght@400;500&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0B0F14;
+  --bg2: #111824;
+  --bg3: #151D2A;
+  --bg4: #1B2433;
+
+  --hero-bg-img: url('train-runs-through-beautiful-landscape-swiss-alps.jpg');
+
+
+  --text: #EAF0F6;
+  --text2: #A6B1C2;
+  --text3: #6B778C;
+
+  --border: rgba(234,240,246,0.10);
+  --border2: rgba(234,240,246,0.16);
+
+  --accent: #4EA7FF; /* acento único, profesional */
+  --accent-soft: rgba(78,167,255,0.18);
+
+  --fr2: #3daa7d; /* Verde - Francia */
+  --it2: #a855f7; /* Púrpura - Italia */
+  --de2: #e8713a; /* Rojo/Naranja - Alemania */
+  --gold: #c9a84c;
+}
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background-image: none;
+  pointer-events:none;z-index:9999;opacity:0;
+}
+
+/* ── NAV ── */
+nav {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+
+  position: fixed; top:0; left:0; right:0; z-index: 100;
+  background: rgba(11,15,20,0.88);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  display: flex; align-items: center; gap: 0;
+  height: 54px;
+}
+.nav-logo {
+  font-family: 'Merriweather', serif;
+  font-size: 20px; font-weight: 700;
+  letter-spacing: 0.05em;
+
+  color: var(--text);
+  margin-right: auto;
+}
+.nav-links { display: flex; gap: 0; }
+.nav-link {
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text3); text-decoration: none;
+  padding: 0 18px; height: 54px;
+  display: flex; align-items: center;
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.nav-link:hover { color: var(--text2); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position:absolute;inset:0;pointer-events:none;
+  background-image: var(--hero-bg-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11,15,20,0.55);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-left,
+.hero-right {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left { position: relative; z-index:1; }
+.hero-eyebrow {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px; letter-spacing: 0.3em;
+
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::after {
+  content:''; flex:1; max-width: 80px;
+  height:1px; background: var(--text3);
+}
+.hero-title {
+  font-family: 'Merriweather', serif;
+  font-size: clamp(64px, 7vw, 112px);
+
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-bottom: 36px;
+}
+.t-fr { display: inline; }
+.t-fr .c1 { color: #FFFFFF; } /* Blanco Francia */
+.t-fr .c2 { color: #FFFFFF; } /* Blanco Francia */
+.t-fr .c3 { color: #FFFFFF; } /* Blanco Francia */
+
+.t-it { display: inline; }
+.t-it .c1 { color: #FFFFFF; } /* Blanco Italia */
+.t-it .c2 { color: #FFFFFF; } /* Blanco Italia */
+.t-it .c3 { color: #FFFFFF; } /* Blanco Italia */
+
+.t-de { display: inline; }
+.t-de .c1 { color: #FFFFFF; } /* Blanco Alemania */
+.t-de .c2 { color: #FFFFFF; } /* Blanco Alemania */
+.t-de .c3 { color: #FFFFFF; } /* Blanco Alemania */
+
+.hero-desc {
+  font-size: 16px; color: var(--text2);
+  max-width: 440px; line-height: 1.75;
+  margin-bottom: 48px;
+}
+.hero-ctas { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-primary {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 4px;
+  background: var(--accent); color: #fff;
+
+  text-decoration: none; transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost {
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 4px;
+  border: 1px solid var(--border2); color: var(--text2);
+  text-decoration: none; transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--text2); color: var(--text); }
+
+.hero-right {
+  position: relative; z-index:1;
+  display: flex; justify-content: center; align-items: center;
+}
+.hero-stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px; background: var(--border);
+  border-radius: 16px; overflow: hidden;
+  width: 100%; max-width: 380px;
+}
+.hstat {
+  background: var(--bg2); padding: 32px 28px;
+  display:flex; flex-direction:column; gap:6px;
+}
+.hstat-val {
+  font-family: 'Merriweather', serif;
+  font-size: 52px; font-weight: 700;
+
+  line-height:1; color: var(--text);
+}
+.hstat-lbl {
+  font-family: 'Roboto Mono', monospace;
+
+  font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text3);
+}
+.hstat:nth-child(1) .hstat-val { color: var(--accent); }
+.hstat:nth-child(2) .hstat-val { color: var(--accent); }
+.hstat:nth-child(3) .hstat-val { color: var(--accent); }
+.hstat:nth-child(4) .hstat-val { color: var(--accent); }
+
+
+/* ── SECTIONS ── */
+section { padding: 96px 80px; position: relative; }
+
+/* Separador grueso al final de cada sección */
+section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 10px;
+  background: rgba(234,240,246,0.14);
+}
+.sec-label {
+  font-family: 'Roboto Mono', monospace;
+
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--text3);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sec-label::before {
+  content:''; width:24px; height:1px; background:var(--text3);
+}
+.sec-title {
+  font-family: 'Merriweather', serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: 56px;
+  letter-spacing: -0.01em;
+}
+.sec-title em {
+  font-style: italic; color: var(--text2);
+}
+
+/* ── ALPHABET SECTION ── */
+.alphabet-section {
+  background: rgba(17,24,36,0.55);
+  background-image: url('breathtaking-shot-colosseum-amphitheatre-located-rome-italy.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.alphabet-section::after {
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:10px;
+  background: rgba(234,240,246,0.14);
+  pointer-events:none;
+  z-index: 5;
+}
+  position: relative;
+}
+
+/* Línea vertical separadora entre columnas (no tan blanca / no tan gruesa) */
+.alphabet-grid {
+  position: relative;
+}
+
+.alphabet-grid::before,
+.alphabet-grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(234,240,246,0.18);
+  z-index: 0;
+}
+
+/* Separador 1: entre col 1 y 2 (≈ 1/3 de la grilla) */
+.alphabet-grid::before {
+  left: calc(100% / 3);
+  transform: translateX(-0.5px);
+}
+
+/* Separador 2: entre col 2 y 3 (≈ 2/3 de la grilla) */
+.alphabet-grid::after {
+  left: calc(200% / 3);
+  transform: translateX(-0.5px);
+}
+
+.alphabet-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.alphabet-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(17,24,36,0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.alphabet-section > * {
+  position: relative;
+  z-index: 1;
+}
+.alpha-warning {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-size: 14px; color: var(--text2);
+  line-height: 1.7; margin-bottom: 48px;
+}
+.alpha-warning strong { color: var(--gold); }
+.alpha-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.alpha-card {
+  background: rgba(21,29,42,0.38);
+  border-radius: 16px;
+  border: 1px solid var(--border2);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+.alpha-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  display:flex; align-items:center; gap: 12px;
+}
+.alpha-flag { font-size: 24px; }
+.alpha-lang {
+  font-family: 'Merriweather', serif;
+  font-size: 22px; font-weight: 700;
+
+}
+.ac-fr .alpha-lang { color: var(--fr2); }
+.ac-it .alpha-lang { color: var(--it2); }
+.ac-de .alpha-lang { color: var(--de2); }
+.alpha-body { padding: 20px 24px; position: relative; }
+
+/* Contenido interno menos transparente que el contenedor, para legibilidad */
+.alpha-header,
+.alpha-body {
+  background: rgba(17,24,36,0.18);
+}
+
+.alpha-header {
+  border-bottom: 1px solid rgba(234,240,246,0.18);
+}
+
+.alpha-body {
+  border-top: 1px solid rgba(234,240,246,0.06);
+}
+.alpha-row {
+  font-family: 'Roboto Mono', monospace;
+
+  font-size: 13px; color: var(--text);
+  letter-spacing: 0.08em;
+  line-height: 2.2;
+  margin-bottom: 14px;
+}
+.alpha-special {
+  font-size: 12px; color: var(--text2);
+  line-height: 1.7; margin-bottom: 12px;
+}
+.alpha-special strong { color: var(--text); font-weight: 500; }
+.alpha-tip {
+  font-size: 12px; color: var(--text3);
+
+  padding: 10px 14px;
+  background: var(--bg4);
+  border-radius: 8px;
+  border-left: 2px solid var(--text3);
+  font-style: italic;
+}
+.alpha-resource {
+  display: block; text-decoration: none;
+  margin-top: 12px;
+  font-size: 12px; color: var(--text2);
+  padding: 8px 12px;
+  background: rgba(27,36,51,0.28);
+  border-radius: 6px;
+  border: 1px solid rgba(234,240,246,0.14);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.alpha-resource:hover { border-color: var(--border2); color: var(--text); }
+
+/* ── PHASES ── */
+.phases-section {
+  background: var(--bg);
+  background-image: url('young-student-learning-library.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.phases-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11,15,20,0.45);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.phases-section > * {
+  position: relative;
+  z-index: 1;
+}
+.phases-grid { 
+  display: grid; 
+  grid-template-columns: repeat(3,1fr); 
+  gap: 16px; 
+  background: none; 
+  border-radius: 0; 
+  overflow: visible;
+  position: relative;
+}
+.phases-grid::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+.phase-card {
+  background: rgba(17,24,36,0.65);
+  padding: 16px 20px;
+  position: relative; 
+  overflow: visible;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: auto;
+}
+.phase-card:hover { 
+  background: rgba(21,29,42,0.75);
+  border-color: var(--border2);
+}
+.phase-card.active {
+  min-height: auto;
+  align-items: flex-start;
+  padding: 28px 24px;
+}
+.phase-card::before {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background: none;
+}
+
+.phase-num {
+  font-family:'Merriweather',serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: block;
+}
+.phase-tag {
+  display: none;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 0;
+}
+.phase-card.active .phase-tag { display: inline-block; margin-bottom: 18px; }
+.phase-name {
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 0;
+  text-align: center;
+  display: block;
+}
+.phase-card.active .phase-name { 
+  font-size: 24px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.phase-period,
+.phase-goal,
+.phase-targets,
+.phase-pills {
+  display: none !important;
+}
+.phase-card.active .phase-period,
+.phase-card.active .phase-goal,
+.phase-card.active .phase-targets { display: block !important; }
+.phase-card.active .phase-targets { display: flex !important; }
+.phase-period {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.phase-goal {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.phase-targets {
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.ptarget {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+.pdot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.pc-fr .pdot { background: var(--fr2); }
+.pc-it .pdot { background: var(--it2); }
+.pc-de .pdot { background: var(--de2); }
+.phase-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ppill {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.pc-fr .ppill { border-color: rgba(61,170,125,0.35); color: var(--fr2); }
+.pc-it .ppill { border-color: rgba(168,85,247,0.35); color: var(--it2); }
+.pc-de .ppill { border-color: rgba(232,113,58,0.35); color: var(--de2); }
+
+/* ── SCHEDULE ── */
+.schedule-section {
+  background: rgba(17,24,36,0.65);
+  background-image: url('eiffel-tower-view.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.schedule-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11,15,20,0.42);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.schedule-section > * {
+  position: relative;
+  z-index: 1;
+}
+.schedule-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 920px;
+}
+.schedule-note {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 720px;
+  line-height: 1.75;
+}
+.weekdays-row,
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+.weekday {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+.day-card {
+  background: rgba(21,29,42,0.72);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 12px;
+  aspect-ratio: 1 / 1;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.day-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border2);
+}
+.day-card .day-number {
+  font-family: 'Merriweather', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.day-card .day-weekday {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.day-card .day-language {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(234,240,246,0.06);
+  color: var(--text);
+}
+.day-card.lang-fr .day-language { color: var(--fr2); background: rgba(61,170,125,0.12); border: 1px solid rgba(61,170,125,0.18); }
+.day-card.lang-it .day-language { color: var(--it2); background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.18); }
+.day-card.lang-de .day-language { color: var(--de2); background: rgba(232,113,58,0.12); border: 1px solid rgba(232,113,58,0.18); }
+.day-card.lang-review .day-language { color: var(--it2); background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2); }
+.day-card.lang-passive .day-language { color: var(--de2); background: rgba(232,113,58,0.1); border: 1px solid rgba(232,113,58,0.2); }
+
+/* phase button removed */
+
+.day-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(11,15,20,0.9); z-index: 1200; padding: 24px; }
+.day-overlay.active { display: flex; }
+.day-overlay-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; width: min(760px, 100%); max-height: min(90vh,800px); overflow-y: auto; padding: 28px; position: relative; }
+.overlay-close { position: absolute; right: 18px; top: 18px; border: none; background: transparent; color: var(--text); font-size: 24px; cursor: pointer; }
+
+/* ── RESOURCES ── */
+.resources-section {
+  background: var(--bg);
+  background-image: url('street-scape-positano-italy.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.resources-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(11,15,20,0.55);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.resources-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bloques transparentes + textos más destacados en RESOURCES */
+.resources-section .res-panel,
+.resources-section .res-tabs,
+.resources-section .sec-label,
+.resources-section .sec-title,
+.resources-section .res-col-header,
+.resources-section .res-name,
+.resources-section .res-type,
+.resources-section .res-arr,
+.resources-section .gram-section-title,
+.resources-section .gram-name,
+.resources-section .gram-desc,
+.resources-section .creator-name,
+.resources-section .creator-desc,
+.resources-section .qz-name,
+.resources-section .qz-meta {
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Transparencia equivalente a ALFABETO (legibilidad con overlay) */
+.resources-section .res-item,
+.resources-section .gram-card,
+.resources-section .creator-card,
+.resources-section .qz-card,
+.resources-section .quizlet-intro {
+  background: rgba(21,29,42,0.55) !important;
+  border-color: rgba(234,240,246,0.16) !important;
+  backdrop-filter: blur(6px);
+}
+
+.resources-section .res-tabs {
+  border-bottom-color: rgba(234,240,246,0.18);
+}
+
+.res-tabs {
+  display:flex; gap:0;
+  border-bottom:1px solid var(--border);
+  margin-bottom:40px;
+}
+.res-tab {
+font-family:'Roboto Mono',monospace;
+  font-size:11px; letter-spacing:0.1em;
+
+  text-transform:uppercase; padding:10px 24px;
+  cursor:pointer; color:var(--text3);
+  border-bottom:2px solid transparent;
+  transition:color 0.2s, border-color 0.2s;
+  background:none; border-top:none; border-left:none; border-right:none;
+}
+.res-tab.active { color:var(--text); border-bottom-color:var(--text); }
+.res-tab:hover:not(.active) { color:var(--text2); }
+.res-panel { display:none; }
+.res-panel.active { display:block; }
+.res-lang-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.res-col-header {
+  display:flex; align-items:center; gap:10px; margin-bottom:16px;
+}
+.res-flag { font-size:22px; }
+.res-lname {
+  font-family:'Merriweather',serif;
+  font-size:22px; font-weight:700;
+
+}
+.rl-fr .res-lname { color:var(--fr2); }
+.rl-it .res-lname { color:var(--it2); }
+.rl-de .res-lname { color:var(--de2); }
+.res-items { display:flex; flex-direction:column; gap:8px; }
+.res-item {
+  background:var(--bg3); border-radius:10px;
+  padding:14px 16px; display:flex;
+  align-items:flex-start; gap:12px;
+  text-decoration:none;
+  border:1px solid var(--border);
+  transition:background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.res-item:hover {
+  background:var(--bg4); border-color:var(--border2);
+  transform:translateX(4px);
+}
+.res-icon { font-size:15px; flex-shrink:0; margin-top:1px; }
+.rl-fr .res-icon { color:var(--fr2); }
+.rl-it .res-icon { color:var(--it2); }
+.rl-de .res-icon { color:var(--de2); }
+.res-info { flex:1; }
+.res-name { font-size:13px; font-weight:500; color:var(--text); margin-bottom:2px; }
+.res-type {
+  font-family:'Roboto Mono',monospace;
+
+  font-size:9px; text-transform:uppercase;
+  letter-spacing:0.1em; color:var(--text3);
+}
+.res-arr { font-size:11px; color:var(--text3); flex-shrink:0; margin-top:3px; }
+
+/* Grammar panel */
+.gram-section-title {
+  font-family:'Merriweather',serif;
+  font-size:20px; font-weight:700;
+
+  margin-bottom:16px; color:var(--text2);
+}
+.gram-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:40px; }
+.gram-card {
+  background:var(--bg3); border-radius:12px;
+  padding:20px 18px; border:1px solid var(--border);
+  text-decoration:none;
+  transition:background 0.2s, border-color 0.2s;
+  display:flex; flex-direction:column; gap:8px;
+}
+.gram-card:hover { background:var(--bg4); border-color:var(--border2); }
+.gram-lang-badge {
+  font-family:'Roboto Mono',monospace;
+  font-size:9px; letter-spacing:0.15em;
+
+  text-transform:uppercase; padding:3px 8px;
+  border-radius:3px; display:inline-block;
+}
+.gb-fr { background:rgba(61,170,125,0.1);color:var(--fr2); }
+.gb-it { background:rgba(168,85,247,0.1);color:var(--it2); }
+.gb-de { background:rgba(232,113,58,0.1);color:var(--de2); }
+.gb-all { background:rgba(237,240,244,0.05);color:var(--text3); }
+.gram-name { font-size:13px; font-weight:500; color:var(--text); }
+.gram-desc { font-size:12px; color:var(--text3); line-height:1.5; }
+
+/* Creators panel */
+.creators-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.creator-card {
+  background:var(--bg3); border-radius:12px;
+  padding:20px 18px; border:1px solid var(--border);
+  text-decoration:none;
+  transition:background 0.2s, border-color 0.2s;
+}
+.creator-card:hover { background:var(--bg4); border-color:var(--border2); }
+.creator-top { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.creator-platform {
+  font-family:'Roboto Mono',monospace;
+
+  font-size:9px; letter-spacing:0.12em; text-transform:uppercase;
+  padding:3px 8px; border-radius:3px;
+}
+.cp-yt { background:rgba(255,80,80,0.1);color:#FF5050; }
+.cp-tt { background:rgba(0,180,180,0.1);color:#00B4B4; }
+.cp-ig { background:rgba(200,100,200,0.1);color:#C864C8; }
+.creator-lang-badge {
+  font-family:'Roboto Mono',monospace;
+
+  font-size:9px; letter-spacing:0.12em; text-transform:uppercase;
+  padding:3px 8px; border-radius:3px;
+}
+.creator-name { font-size:14px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.creator-desc { font-size:12px; color:var(--text3); line-height:1.55; }
+
+/* Quizlet panel */
+.quizlet-intro {
+  background:rgba(74,144,226,0.07);
+  border:1px solid rgba(74,144,226,0.18);
+  border-radius:12px; padding:20px 24px;
+  font-size:14px; color:var(--text2);
+  line-height:1.7; margin-bottom:36px;
+}
+.quizlet-intro strong { color:#6AABFF; }
+.quizlet-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.qz-card {
+  background:var(--bg3); border-radius:12px;
+  padding:20px 18px; border:1px solid var(--border);
+  text-decoration:none;
+  transition:background 0.2s, border-color 0.2s;
+  display:flex; flex-direction:column; gap:8px;
+}
+.qz-card:hover { background:var(--bg4); border-color:var(--border2); }
+.qz-name { font-size:13px; font-weight:500; color:var(--text); }
+.qz-meta { font-size:12px; color:var(--text3); }
+
+/* ── TIMELINE ── */
+.timeline-section { background: var(--bg2); }
+.tl { padding-left:28px; position:relative; }
+.tl::before {
+  content:''; position:absolute; left:5px; top:8px; bottom:8px;
+  width:1px;
+  background: rgba(234,240,246,0.22);
+}
+
+.tl-item { position:relative; padding:0 0 44px 40px; }
+.tl-item:last-child { padding-bottom:0; }
+.tl-dot {
+  position:absolute; left:-23px; top:6px;
+  width:12px; height:12px; border-radius:50%;
+  border:2px solid var(--bg2);
+}
+.tl-item:nth-child(1) .tl-dot { background:var(--fr2); }
+.tl-item:nth-child(2) .tl-dot { background:var(--it2); }
+.tl-item:nth-child(3) .tl-dot { background:var(--de2); }
+.tl-item:nth-child(4) .tl-dot { background:var(--gold); }
+.tl-period {
+font-family:'Roboto Mono',monospace;
+  font-size:10px; color:var(--text3); letter-spacing:0.15em;
+
+  text-transform:uppercase; margin-bottom:6px;
+}
+.tl-title {
+  font-family:'Merriweather',serif;
+  font-size:26px; font-weight:700; margin-bottom:10px;
+
+}
+.tl-desc { font-size:14px; color:var(--text2); max-width:620px; line-height:1.7; margin-bottom:16px; }
+.tl-pills { display:flex; gap:8px; flex-wrap:wrap; }
+.tl-pill {
+font-family:'Roboto Mono',monospace;
+  font-size:10px; padding:4px 12px;
+
+  border-radius:20px; border:1px solid var(--border2); color:var(--text3);
+}
+
+/* ── WARNING ── */
+.warn-box {
+  background:rgba(184,74,30,0.07);
+  border:1px solid rgba(184,74,30,0.2);
+  border-radius:12px; padding:22px 26px;
+  margin-top:40px;
+  display:flex; gap:16px; align-items:flex-start;
+}
+.warn-icon { font-size:18px; color:var(--de2); flex-shrink:0; margin-top:2px; }
+.warn-text { font-size:14px; color:var(--text2); line-height:1.7; }
+.warn-text strong { color:var(--text); font-weight:500; }
+
+/* ── FOOTER ── */
+footer {
+  padding:20px 24px;
+  background: var(--bg2);
+
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  display:flex; align-items:center;
+  justify-content:space-between; flex-wrap:wrap; gap:16px;
+}
+.footer-brand {
+  font-family:'Merriweather',serif;
+  font-size:20px; font-weight:700;
+
+}
+.footer-langs { display:flex; gap:16px; }
+.fl { font-family:'Roboto Mono',monospace; font-size:11px; color:var(--text3); }
+.footer-date {
+  font-family:'Roboto Mono',monospace;
+  font-size:10px; color:var(--text3); letter-spacing:0.1em;
+
+}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding:90px 32px 60px;}
+  .hero-right{display:none;}
+  section{padding:72px 32px;}
+  nav{padding:0 24px;}
+  .alpha-grid,.phases-grid,.res-lang-grid,.gram-grid,.creators-grid,.quizlet-grid{grid-template-columns:1fr;}
+  .sday{grid-template-columns:80px 1fr 52px;}
+  footer{padding:32px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">FR · IT · DE</div>
+  <div class="nav-links">
+    <a class="nav-link" href="#alfabeto">Alfabeto</a>
+    <a class="nav-link" href="#fases">Fases</a>
+    <a class="nav-link" href="#semana1">Calendario</a>
+
+    <a class="nav-link" href="#recursos">Recursos</a>
+    
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+
+    <div class="hero-eyebrow"></div>
+
+    <h1 class="hero-title">
+      <span class="t-fr"><span class="c1">Fran</span><span class="c2">ç</span><span class="c3">ais</span></span>
+      <span class="t-it"><span class="c1">Ita</span><span class="c2">lia</span><span class="c3">no</span></span>
+      <span class="t-de"><span class="c1">Deu</span><span class="c2">tsc</span><span class="c3">h</span></span>
+    </h1>
+    <p class="hero-desc" style="color: var(--text); background: rgba(234,240,246,0.10); padding: 10px 14px; border-radius: 10px; display: inline-block;">Tres idiomas simultáneos. Tres fases progresivas. Un sistema disciplinado de inmersión, gramática aplicada y producción activa — sin atajos.</p>
+
+  </div>
+
+</div>
+
+<!-- ALPHABET -->
+<section class="alphabet-section" id="alfabeto">
+  <div class="sec-label">Fundamento fonético</div>
+  <h2 class="sec-title">El alfabeto de <em>cada idioma</em></h2>
+
+  <div class="alpha-grid">
+    <!-- FRANÇAIS -->
+    <div class="alpha-card ac-fr">
+      <div class="alpha-header">
+        <div class="alpha-flag">🇫🇷</div>
+        <div class="alpha-lang">Français</div>
+      </div>
+      <div class="alpha-body">
+        <a class="alpha-resource" href="https://youtu.be/GhTkjxP0QoI?si=ky9uxEdKZocPOheX" target="_blank">▶ Pronunciación completa del alfabeto FR — YouTube</a>
+        <a class="alpha-resource" href="https://forvo.com/languages/fr/" target="_blank">🔊 Forvo — pronunciación nativa FR</a>
+      </div>
+    </div>
+
+    <!-- ITALIANO -->
+    <div class="alpha-card ac-it">
+      <div class="alpha-header">
+        <div class="alpha-flag">🇮🇹</div>
+        <div class="alpha-lang">Italiano</div>
+      </div>
+      <div class="alpha-body">
+        <a class="alpha-resource" href="https://youtu.be/PQDoAvp9Wp0?si=hvf41UbnaXqWhRql" target="_blank">▶ Pronunciación completa del alfabeto IT — YouTube</a>
+        <a class="alpha-resource" href="https://forvo.com/languages/it/" target="_blank">🔊 Forvo — pronunciación nativa IT</a>
+      </div>
+    </div>
+
+    <!-- DEUTSCH -->
+    <div class="alpha-card ac-de">
+      <div class="alpha-header">
+        <div class="alpha-flag">🇩🇪</div>
+        <div class="alpha-lang">Deutsch</div>
+      </div>
+      <div class="alpha-body">
+        <a class="alpha-resource" href="https://youtu.be/0_nxVfFnEfU?si=rhd2iY9kFzOHu2rd" target="_blank">▶ Pronunciación completa del alfabeto DE — YouTube</a>
+        <a class="alpha-resource" href="https://forvo.com/languages/de/" target="_blank">🔊 Forvo — pronunciación nativa DE</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-overlay" id="phaseOverlay">
+    <div class="day-overlay-panel">
+      <button class="overlay-close" onclick="closePhaseOverlay()">×</button>
+      <div class="overlay-header">
+        <h3 class="overlay-title" id="phaseOverlayTitle"></h3>
+      </div>
+      <div class="overlay-body" id="phaseOverlayBody"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- PHASES -->
+<section class="phases-section" id="fases">
+  <div class="sec-label">Estructura del plan</div>
+  <h2 class="sec-title">Las tres <em>fases</em></h2>
+  <div class="phases-grid" id="phasesGrid">
+    <div class="phase-card pc-fr" onclick="togglePhase(0)">
+      <div class="phase-num">1</div>
+      <div class="phase-tag">Fase 1</div>
+      <div class="phase-name">Cimentación asimétrica</div>
+      <div class="phase-period">Meses 1–3 · Mayo – Agosto 2026</div>
+      <div class="phase-goal">Alfabeto + fonética primero. Luego gramática base y vocabulario de alta frecuencia. El alemán recibe 30–40% más tiempo. Sin tutores todavía.</div>
+      <div class="phase-targets">
+        <div class="ptarget"><div class="pdot"></div>Alfabeto y sonidos base dominados en los 3 idiomas</div>
+        <div class="ptarget"><div class="pdot"></div>Presentación personal sin pausa en los 3 idiomas</div>
+        <div class="ptarget"><div class="pdot"></div>500 palabras activas por idioma en Quizlet</div>
+        <div class="ptarget"><div class="pdot"></div>60% comprensión auditiva en podcasts A1</div>
+        <div class="ptarget"><div class="pdot"></div>Presente, pasado y futuro en FR e IT; Presente + Perfekt en DE</div>
+      </div>
+      <div class="phase-pills">
+        <span class="ppill">A1 → A2</span>
+        <span class="ppill">~6.5h/sem</span>
+        <span class="ppill">Quizlet + podcasts</span>
+      </div>
+    </div>
+    <div class="phase-card pc-it" onclick="togglePhase(1)">
+      <div class="phase-num">2</div>
+      <div class="phase-tag">Fase 2</div>
+      <div class="phase-name">Desarrollo activo</div>
+      <div class="phase-period">Meses 4–7 · Septiembre – Diciembre 2026</div>
+      <div class="phase-goal">Speaking activo entra como prioridad. Conocimiento pasivo que no se activa en conversación real no cuenta. 2 sesiones semanales con tutores nativos en italki.</div>
+      <div class="phase-targets">
+        <div class="ptarget"><div class="pdot"></div>Conversación de 10 min sobre temas cotidianos</div>
+        <div class="ptarget"><div class="pdot"></div>70% comprensión auditiva en podcasts B1</div>
+        <div class="ptarget"><div class="pdot"></div>Vocabulario activo: ~1200 palabras por idioma</div>
+        <div class="ptarget"><div class="pdot"></div>Email de 150 palabras comprensible</div>
+        <div class="ptarget"><div class="pdot"></div>4 casos en alemán en uso básico</div>
+      </div>
+      <div class="phase-pills">
+        <span class="ppill">A2 → B1</span>
+        <span class="ppill">~7.5h/sem</span>
+        <span class="ppill">italki + series</span>
+      </div>
+    </div>
+    <div class="phase-card pc-de" onclick="togglePhase(2)">
+      <div class="phase-num">3</div>
+      <div class="phase-tag">Fase 3</div>
+      <div class="phase-name">Fluidez consolidada</div>
+      <div class="phase-period">Meses 8–12 · Enero – Mayo 2027</div>
+      <div class="phase-goal">Gramática deja de ser foco. Exposición masiva y producción activa. Series, noticias, conversación libre. DE va un nivel atrás — es esperable y normal.</div>
+      <div class="phase-targets">
+        <div class="ptarget"><div class="pdot"></div>Conversación de 20 min sobre temas complejos</div>
+        <div class="ptarget"><div class="pdot"></div>80% comprensión en series con subs en el idioma</div>
+        <div class="ptarget"><div class="pdot"></div>Texto de 300 palabras con variedad léxica</div>
+        <div class="ptarget"><div class="pdot"></div>30+ sesiones con nativos en el año</div>
+        <div class="ptarget"><div class="pdot"></div>Exámenes DELF / CELI / Goethe B1 opcionales</div>
+      </div>
+      <div class="phase-pills">
+        <span class="ppill">B1 → B2</span>
+        <span class="ppill">~7h/sem</span>
+        <span class="ppill">Inmersión total</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE MONTH -->
+<section class="schedule-section" id="semana1">
+  <div class="sec-label">Calendario</div>
+  <h2 class="sec-title">Calendario</h2>
+  <div class="weekdays-row">
+    <div class="weekday">Lunes</div>
+    <div class="weekday">Martes</div>
+    <div class="weekday">Miércoles</div>
+    <div class="weekday">Jueves</div>
+    <div class="weekday">Viernes</div>
+    <div class="weekday">Sábado</div>
+    <div class="weekday">Domingo</div>
+  </div>
+  <div class="schedule-grid">
+    <div class="day-card lang-fr" role="button" tabindex="0" onclick="openDayInfo(1)"><div class="day-number">1</div><div class="day-weekday">Lunes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-de" role="button" tabindex="0" onclick="openDayInfo(2)"><div class="day-number">2</div><div class="day-weekday">Martes</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-it" role="button" tabindex="0" onclick="openDayInfo(3)"><div class="day-number">3</div><div class="day-weekday">Miércoles</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-de" role="button" tabindex="0" onclick="openDayInfo(4)"><div class="day-number">4</div><div class="day-weekday">Jueves</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-fr" role="button" tabindex="0" onclick="openDayInfo(5)"><div class="day-number">5</div><div class="day-weekday">Viernes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-review" role="button" tabindex="0" onclick="openDayInfo(6)"><div class="day-number">6</div><div class="day-weekday">Sábado</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-passive" role="button" tabindex="0" onclick="openDayInfo(7)"><div class="day-number">7</div><div class="day-weekday">Domingo</div><div class="day-language">Alemán</div></div>
+
+    <div class="day-card lang-fr"><div class="day-number">8</div><div class="day-weekday">Lunes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-de"><div class="day-number">9</div><div class="day-weekday">Martes</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-it"><div class="day-number">10</div><div class="day-weekday">Miércoles</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-de"><div class="day-number">11</div><div class="day-weekday">Jueves</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-fr"><div class="day-number">12</div><div class="day-weekday">Viernes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-review"><div class="day-number">13</div><div class="day-weekday">Sábado</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-passive"><div class="day-number">14</div><div class="day-weekday">Domingo</div><div class="day-language">Alemán</div></div>
+
+    <div class="day-card lang-fr"><div class="day-number">15</div><div class="day-weekday">Lunes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-de"><div class="day-number">16</div><div class="day-weekday">Martes</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-it"><div class="day-number">17</div><div class="day-weekday">Miércoles</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-de"><div class="day-number">18</div><div class="day-weekday">Jueves</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-fr"><div class="day-number">19</div><div class="day-weekday">Viernes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-review"><div class="day-number">20</div><div class="day-weekday">Sábado</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-passive"><div class="day-number">21</div><div class="day-weekday">Domingo</div><div class="day-language">Alemán</div></div>
+
+    <div class="day-card lang-fr"><div class="day-number">22</div><div class="day-weekday">Lunes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-de"><div class="day-number">23</div><div class="day-weekday">Martes</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-it"><div class="day-number">24</div><div class="day-weekday">Miércoles</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-de"><div class="day-number">25</div><div class="day-weekday">Jueves</div><div class="day-language">Alemán</div></div>
+    <div class="day-card lang-fr"><div class="day-number">26</div><div class="day-weekday">Viernes</div><div class="day-language">Francés</div></div>
+    <div class="day-card lang-review"><div class="day-number">27</div><div class="day-weekday">Sábado</div><div class="day-language">Italiano</div></div>
+    <div class="day-card lang-passive"><div class="day-number">28</div><div class="day-weekday">Domingo</div><div class="day-language">Alemán</div></div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources-section" id="recursos">
+  <div class="sec-label">Materiales de estudio</div>
+  <h2 class="sec-title">Recursos por <em>categoría</em></h2>
+
+  <div class="res-tabs">
+    <button class="res-tab active" onclick="showTab('podcasts-yt')">Podcasts y YouTube</button>
+    <button class="res-tab" onclick="showTab('gramatica')">Gramática y Cambridge</button>
+    <button class="res-tab" onclick="showTab('creadores')">Creadores de contenido</button>
+    <button class="res-tab" onclick="showTab('quizlet')">Quizlet</button>
+  </div>
+
+  <!-- PODCASTS & YOUTUBE -->
+  <div class="res-panel active" id="panel-podcasts-yt">
+    <div class="res-lang-grid">
+      <div class="rl-fr">
+        <div class="res-col-header"><div class="res-flag">🇫🇷</div><div class="res-lname">Français</div></div>
+        <div class="res-items">
+          <a class="res-item" href="https://open.spotify.com/show/6YqgG1UezfW9khCvLh8rvw?si=d6f185f0c261460d" target="_blank">
+            <div class="res-icon">🎧</div><div class="res-info"><div class="res-name">Coffee Break French</div><div class="res-type">Podcast · A1–B1 · Spotify / Web</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://open.spotify.com/show/00h8GrMQbmSAfiNWYPLvhx?si=93e0346e70ef4207" target="_blank">
+            <div class="res-icon">🎧</div><div class="res-info"><div class="res-name">InnerFrench</div><div class="res-type">Podcast · B1–B2 · Hablado lento natural</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@PieceofFrench" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Piece of French</div><div class="res-type">YouTube · A1–B1 · Situaciones reales</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@FrancaisAuthentique" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Français Authentique</div><div class="res-type">YouTube · B1–B2 · Inmersión</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@francaisavecpierre" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Français avec Pierre</div><div class="res-type">YouTube · A2–B2 · Gramática visual</div></div><div class="res-arr">↗</div>
+          </a>
+        </div>
+      </div>
+      <div class="rl-it">
+        <div class="res-col-header"><div class="res-flag">🇮🇹</div><div class="res-lname">Italiano</div></div>
+        <div class="res-items">
+          <a class="res-item" href="https://open.spotify.com/show/2PdBXXDEbSyR8fyd6RL5dR?si=a0a1462e164d4fe3" target="_blank">
+            <div class="res-icon">🎧</div><div class="res-info"><div class="res-name">Coffee Break Italian</div><div class="res-type">Podcast · A1–B1 · Spotify / Web</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://open.spotify.com/show/4Bk6KLVPBQtipXp1meGzGa?si=10728b897053437c" target="_blank">
+            <div class="res-icon">🎧</div><div class="res-info"><div class="res-name">News in Slow Italian</div><div class="res-type">Podcast · B1–B2 · Noticias graduadas</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@learnamo" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">LearnAmo</div><div class="res-type">YouTube · A1–B2 · Muy visual</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@ItalianoAutomatico" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Italiano Automatico</div><div class="res-type">YouTube · A2–B1 · Método natural</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@italianoconelisa" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Italiano con Elisa</div><div class="res-type">YouTube · A2–B1 · Gramática clara</div></div><div class="res-arr">↗</div>
+          </a>
+        </div>
+      </div>
+      <div class="rl-de">
+        <div class="res-col-header"><div class="res-flag">🇩🇪</div><div class="res-lname">Deutsch</div></div>
+        <div class="res-items">
+          <a class="res-item" href="https://open.spotify.com/show/3QiX0ZkjILyGWmpemackWB?si=cff67fdf46754e63" target="_blank">
+            <div class="res-icon">🎧</div><div class="res-info"><div class="res-name">Coffee Break German</div><div class="res-type">Podcast · A1–B1 · Spotify / Web</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://open.spotify.com/show/1LjZv4vFFBWfFPH8bHczGb?si=c0d1f483bd294de1" target="_blank">
+            <div class="res-icon">🎧</div><div class="res-info"><div class="res-name">Slow German — Annik Rubens</div><div class="res-type">Podcast · B1 · Habla lenta y clara</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@EasyGerman" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Easy German</div><div class="res-type">YouTube · A2–B2 · Subtítulos bilingües</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://www.youtube.com/@DeutschFürEuch" target="_blank">
+            <div class="res-icon">▶</div><div class="res-info"><div class="res-name">Deutsch für Euch</div><div class="res-type">YouTube · A1–B2 · Gramática profunda</div></div><div class="res-arr">↗</div>
+          </a>
+          <a class="res-item" href="https://learngerman.dw.com/de/deutsch-lernen/s-9095" target="_blank">
+            <div class="res-icon">📺</div><div class="res-info"><div class="res-name">DW Deutsch lernen</div><div class="res-type">Web + Video · A1–C1 · Oficial</div></div><div class="res-arr">↗</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAMMAR & CAMBRIDGE -->
+  <div class="res-panel" id="panel-gramatica">
+    <div class="gram-section-title">Libros de referencia estilo Cambridge</div>
+    <div class="gram-grid">
+      <a class="gram-card" href="https://www.cambridge.org/us/cambridgeenglish/catalog/grammar-vocabulary-and-pronunciation/complete-french-grammar" target="_blank">
+        <span class="gram-lang-badge gb-fr">Francés</span>
+        <div class="gram-name">Practice Makes Perfect: French Grammar (McGraw-Hill)</div>
+        <div class="gram-desc">Equivalente Cambridge para francés. Ejercicios progresivos A1–B2 con explicaciones claras. Disponible en PDF y físico.</div>
+      </a>
+      <a class="gram-card" href="https://www.routledge.com/A-Comprehensive-French-Grammar/Hawkins-Towell/p/book/9781405153065" target="_blank">
+        <span class="gram-lang-badge gb-fr">Francés</span>
+        <div class="gram-name">A Comprehensive French Grammar — Hawkins &amp; Towell</div>
+        <div class="gram-desc">La referencia gramatical más completa en inglés para francés. Equivalente al Cambridge Grammar of English. Para consultas puntuales.</div>
+      </a>
+      <a class="gram-card" href="https://www.amazon.com/Italian-Grammar-Practice-Makes-Perfect/dp/0071763724" target="_blank">
+        <span class="gram-lang-badge gb-it">Italiano</span>
+        <div class="gram-name">Practice Makes Perfect: Italian Grammar (McGraw-Hill)</div>
+        <div class="gram-desc">Estructura idéntica al libro de francés de la misma serie. Ejercicios graduados con respuestas. Ideal para fase 1 y 2.</div>
+      </a>
+      <a class="gram-card" href="https://www.routledge.com/A-Reference-Grammar-of-Modern-Italian/Maiden-Robustelli/p/book/9780340913406" target="_blank">
+        <span class="gram-lang-badge gb-it">Italiano</span>
+        <div class="gram-name">A Reference Grammar of Modern Italian — Maiden &amp; Robustelli</div>
+        <div class="gram-desc">La referencia gramatical estándar para italiano académico. Para cuando necesitas entender una regla en profundidad.</div>
+      </a>
+      <a class="gram-card" href="https://www.cambridge.org/us/universitypress/subjects/languages-linguistics/german-language-and-linguistics/hammer-german-grammar-and-usage-5th-edition" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="gram-name">Hammer's German Grammar and Usage (Routledge)</div>
+        <div class="gram-desc">El equivalente exacto del Cambridge Grammar para alemán. Considerado la biblia de la gramática alemana en inglés. Esencial para la fase 2.</div>
+      </a>
+      <a class="gram-card" href="https://www.amazon.com/Practice-Makes-Perfect-German-Grammar/dp/0071753877" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="gram-name">Practice Makes Perfect: German Grammar (McGraw-Hill)</div>
+        <div class="gram-desc">Ejercicios prácticos graduados para alemán. La misma serie que los libros de francés e italiano — consistencia pedagógica entre los tres idiomas.</div>
+      </a>
+    </div>
+
+    <div class="gram-section-title">Ejercicios de gramática online gratuitos</div>
+    <div class="gram-grid">
+      <a class="gram-card" href="https://www.laits.utexas.edu/tex/gr/" target="_blank">
+        <span class="gram-lang-badge gb-fr">Francés</span>
+        <div class="gram-name">UT Austin — Tex's French Grammar</div>
+        <div class="gram-desc">Gramática francesa completa con ejercicios interactivos. Cubre todos los tiempos verbales, pronombres y estructuras. Totalmente gratuito.</div>
+      </a>
+      <a class="gram-card" href="https://www.languageguide.org/french/grammar/" target="_blank">
+        <span class="gram-lang-badge gb-fr">Francés</span>
+        <div class="gram-name">Language Guide — French Grammar</div>
+        <div class="gram-desc">Ejercicios interactivos con audio. Útil para A1–A2. Incluye conjugaciones, artículos y vocabulario temático con pronunciación.</div>
+      </a>
+      <a class="gram-card" href="https://www.grammatica-italiana.it" target="_blank">
+        <span class="gram-lang-badge gb-it">Italiano</span>
+        <div class="gram-name">Grammatica Italiana</div>
+        <div class="gram-desc">Ejercicios de gramática italiana directamente en italiano. Bueno para fase 2 cuando ya tienes A2. Incluye tablas de conjugación completas.</div>
+      </a>
+      <a class="gram-card" href="https://italian.about.com" target="_blank">
+        <span class="gram-lang-badge gb-it">Italiano</span>
+        <div class="gram-name">ThoughtCo — Italian Grammar</div>
+        <div class="gram-desc">Artículos explicativos en inglés sobre gramática italiana con ejemplos. Ideal para entender reglas difíciles de los verbos irregulares.</div>
+      </a>
+      <a class="gram-card" href="https://www.deutschegrammatik20.de" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="gram-name">Deutsche Grammatik 2.0</div>
+        <div class="gram-desc">Gramática alemana completa en alemán. Para fase 2 en adelante. Cubre los 4 casos con ejercicios y tablas de declinación.</div>
+      </a>
+      <a class="gram-card" href="https://www.dartmouth.edu/~deutsch/Grammatik/Grammatik.html" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="gram-name">Dartmouth — German Grammar</div>
+        <div class="gram-desc">Referencia universitaria gratuita. Excelente para entender los casos alemanes con ejemplos claros. Nivel A2–B2.</div>
+      </a>
+      <a class="gram-card" href="https://www.dw.com/de/deutsch-lernen/grammatik/s-7681" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="gram-name">DW — Gramática alemana con ejercicios</div>
+        <div class="gram-desc">La gramática más completa con ejercicios interactivos de DW. Cubre A1–C1. Ejercicios estilo Cambridge con retroalimentación inmediata.</div>
+      </a>
+      <a class="gram-card" href="https://conjuguemos.com" target="_blank">
+        <span class="gram-lang-badge gb-all">FR · IT · DE</span>
+        <div class="gram-name">Conjuguemos — Conjugación verbal</div>
+        <div class="gram-desc">Práctica de conjugaciones en los tres idiomas. Modo timed para automatizar. Cubre todos los tiempos verbales por nivel.</div>
+      </a>
+      <a class="gram-card" href="https://www.verbix.com" target="_blank">
+        <span class="gram-lang-badge gb-all">FR · IT · DE</span>
+        <div class="gram-name">Verbix — Conjugador universal</div>
+        <div class="gram-desc">Conjuga cualquier verbo en francés, italiano y alemán. Útil cuando no reconoces una forma verbal en un podcast o texto.</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTENT CREATORS -->
+  <div class="res-panel" id="panel-creadores">
+    <div class="creators-grid">
+      <!-- FR creators -->
+      <a class="creator-card" href="https://www.youtube.com/@AlexBreffort" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-fr">Francés</span>
+        </div>
+        <div class="creator-name">Alex Breffort</div>
+        <div class="creator-desc">Francés para principiantes desde A1. Explica en inglés y francés. Ideal para los primeros 30 días de la fase 1.</div>
+      </a>
+      <a class="creator-card" href="https://www.youtube.com/@francaisavecpierre" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-fr">Francés</span>
+        </div>
+        <div class="creator-name">Français avec Pierre</div>
+        <div class="creator-desc">Gramática y pronunciación francesa. Método visual con animaciones. Cubre desde el alfabeto hasta subjuntivo. A1–B2.</div>
+      </a>
+      <a class="creator-card" href="https://www.youtube.com/@LangFocus" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-all">FR · IT · DE</span>
+        </div>
+        <div class="creator-name">Langfocus</div>
+        <div class="creator-desc">Análisis lingüístico comparativo de los tres idiomas. Útil para entender la estructura del idioma antes de empezar a estudiarlo.</div>
+      </a>
+      <!-- IT creators -->
+      <a class="creator-card" href="https://www.youtube.com/@ItalianPod101" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-it">Italiano</span>
+        </div>
+        <div class="creator-name">ItalianPod101</div>
+        <div class="creator-desc">Canal estructurado A1–C1. Lecciones cortas de 5–10 min por tema gramatical. Bueno para cubrir fundamentos en poco tiempo.</div>
+      </a>
+      <a class="creator-card" href="https://www.youtube.com/@italianoconelisa" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-it">Italiano</span>
+        </div>
+        <div class="creator-name">Italiano con Elisa</div>
+        <div class="creator-desc">Explicaciones en italiano pausado. Pronunciación detallada. Contexto cultural incluido. Excelente para A2–B1.</div>
+      </a>
+      <a class="creator-card" href="https://www.youtube.com/@ItalyMadeEasy" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-it">Italiano</span>
+        </div>
+        <div class="creator-name">Italy Made Easy — Manu</div>
+        <div class="creator-desc">El canal más completo y estructurado para italiano. Playlist A1 completa disponible gratis. Nivel universitario de explicaciones.</div>
+      </a>
+      <!-- DE creators -->
+      <a class="creator-card" href="https://www.youtube.com/@GermanwithJenny" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-de">Alemán</span>
+        </div>
+        <div class="creator-name">German with Jenny</div>
+        <div class="creator-desc">El canal más recomendado para principiantes en alemán. Playlists A1 y A2 completas y muy bien estructuradas. Explica en inglés y alemán.</div>
+      </a>
+      <a class="creator-card" href="https://www.youtube.com/@DeutschFürEuch" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-de">Alemán</span>
+        </div>
+        <div class="creator-name">Deutsch für Euch</div>
+        <div class="creator-desc">Gramática alemana profunda explicada en inglés. Especialmente buena para los casos (Nominativ, Akkusativ, Dativ, Genitiv). A2–B2.</div>
+      </a>
+      <a class="creator-card" href="https://www.youtube.com/@marcolearns" target="_blank">
+        <div class="creator-top">
+          <span class="creator-platform cp-yt">YouTube</span>
+          <span class="creator-lang-badge gb-de">Alemán</span>
+        </div>
+        <div class="creator-name">Marco Learns German</div>
+        <div class="creator-desc">Aprendiz documentando su progreso. Útil para ver estrategias reales de aprendizaje de alemán desde cero. Muy honesto sobre dificultades.</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- QUIZLET -->
+  <div class="res-panel" id="panel-quizlet">
+    <div class="quizlet-intro">
+      <strong>Quizlet como reemplazo de Anki:</strong> usa los sets de vocabulario de alta frecuencia más los modos de estudio de Quizlet (Learn, Match, Test). El modo <strong>Learn</strong> tiene un sistema de repetición espaciada integrado. Para cada idioma, crea un set personal con las palabras que anotes durante los podcasts y las sesiones — esas son más valiosas que cualquier set prefabricado porque vienen con contexto personal.
+    </div>
+    <div class="quizlet-grid">
+      <a class="qz-card" href="https://quizlet.com/subject/french-vocabulary/" target="_blank">
+        <span class="gram-lang-badge gb-fr">Francés</span>
+        <div class="qz-name">Quizlet — French Vocabulary (búsqueda)</div>
+        <div class="qz-meta">Busca "French A1 vocabulary" o "French most common 1000 words"</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com/552480763/french-most-common-1000-words-flash-cards/" target="_blank">
+        <span class="gram-lang-badge gb-fr">Francés</span>
+        <div class="qz-name">French Most Common 1000 Words</div>
+        <div class="qz-meta">Set con las 1000 palabras más frecuentes FR–EN. Úsalo en modo Learn para activar la repetición espaciada.</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com/subject/italian-vocabulary/" target="_blank">
+        <span class="gram-lang-badge gb-it">Italiano</span>
+        <div class="qz-name">Quizlet — Italian Vocabulary (búsqueda)</div>
+        <div class="qz-meta">Busca "Italian A1 core vocabulary" o "Italian 1000 most common words"</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com/11324097/italian-most-common-words-1-500-flash-cards/" target="_blank">
+        <span class="gram-lang-badge gb-it">Italiano</span>
+        <div class="qz-name">Italian Most Common Words 1–500</div>
+        <div class="qz-meta">Set verificado con las primeras 500 palabras más frecuentes del italiano con traducción al inglés.</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com/subject/german-vocabulary/" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="qz-name">Quizlet — German Vocabulary (búsqueda)</div>
+        <div class="qz-meta">Busca "German A1 Goethe vocabulary" para encontrar sets alineados con el examen oficial.</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com/168285721/german-most-common-words-1-1000-flash-cards/" target="_blank">
+        <span class="gram-lang-badge gb-de">Alemán</span>
+        <div class="qz-name">German Most Common Words 1–1000</div>
+        <div class="qz-meta">Las 1000 palabras más frecuentes del alemán. Incluye artículos (der/die/das) en cada sustantivo — no los ignores.</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com/create-set" target="_blank">
+        <span class="gram-lang-badge gb-all">Los 3 idiomas</span>
+        <div class="qz-name">Crea tus propios sets — recomendado</div>
+        <div class="qz-meta">Un set por idioma con las palabras que anotes en clase. Son más valiosas porque vienen con contexto personal.</div>
+      </a>
+      <a class="qz-card" href="https://quizlet.com" target="_blank">
+        <span class="gram-lang-badge gb-all">Modo estudio</span>
+        <div class="qz-name">Cómo usar el modo Learn de Quizlet</div>
+        <div class="qz-meta">Modo Learn activa repetición espaciada automática. 15 min/día por idioma en este modo equivale al uso de Anki.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="footer-brand" style="text-align:center; margin:0 auto; width:max-content; color:var(--text);">By Israel Fajardo</div>
+
+
+</footer>
+
+<script>
+// PHASES TOGGLE
+function togglePhase(index) {
+  const cards = document.querySelectorAll('.phase-card');
+  cards.forEach((card, i) => {
+    if (i === index) {
+      card.classList.toggle('active');
+    } else {
+      card.classList.remove('active');
+    }
+  });
+}
+
+// TAB SYSTEM
+function showTab(id) {
+  document.querySelectorAll('.res-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.res-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// DAY CONTENTS FOR FIRST WEEK
+const dayContents = {
+  1: `<h3>LUNES — Francés · 45 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>Abre YouTube y busca "French alphabet pronunciation" — ve el video de Français avec Pierre sobre el alfabeto completo. Repite en voz alta cada letra.<br>
+    Abre Quizlet, crea un set llamado "Francés A1 — Vocabulario" y agrega: bonjour, merci, oui, non, je, tu, il, elle, nous, vous.<br>
+    Estudia el set en modo Learn hasta completar las 10 cartas sin errores.<br>
+    Escribe en tu cuaderno tu presentación básica en francés usando solo lo que sabes.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>Escribe 5 veces cada una de las 10 palabras del set. Luego ciérralo y escríbelas de memoria. Fotografía el resultado y tráelo la próxima sesión.</p>`,
+  2: `<h3>MARTES — Alemán · 60 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>YouTube: busca "German alphabet pronunciation" — canal German with Jenny, video del alfabeto. Presta atención a: ä, ö, ü, ß, w, v, z, j. Repite en voz alta.<br>
+    Crea set Quizlet "Alemán A1 — Vocabulario" y agrega: ja, nein, hallo, danke, ich, du, er, sie, wir, ihr.<br>
+    Estudia en modo Learn hasta completar sin errores.<br>
+    Abre DW Deutsch Lernen (dw.com/deutsch-lernen), nivel A1. Lee la lección 1 — solo lee, no hagas ejercicios todavía.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>Escribe en tu cuaderno cuáles son los 3 sonidos del alemán que más te costaron pronunciar y por qué (al menos 3 líneas por sonido).</p>`,
+  3: `<h3>MIÉRCOLES — Italiano · 45 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>YouTube: busca "Italian alphabet pronunciation" — canal ItalianPod101, video del alfabeto. Presta atención a: ci/ce, chi/che, gli, gn, sc+i/e.<br>
+    Crea set Quizlet "Italiano A1 — Vocabulario" y agrega: sì, no, ciao, grazie, io, tu, lui, lei, noi, voi.<br>
+    Estudia en modo Learn hasta completar sin errores.<br>
+    Compara en tu cuaderno los pronombres personales en los 3 idiomas en columnas paralelas y anota al menos 2 observaciones concretas.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>Escribe tu presentación en italiano (nombre, edad, de dónde eres, qué estudias) usando solo las palabras que ya sabes.</p>`,
+  4: `<h3>JUEVES — Alemán · 60 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>Quizlet alemán: modo Learn, revisión de las 10 cartas anteriores + agrega 10 nuevas: bitte, entschuldigung, wie, was, wo, wer, gut, schlecht, heute, morgen.<br>
+    DW Deutsch Lernen A1 — Lección 1: haz los ejercicios interactivos y anota cada error.<br>
+    YouTube German with Jenny: busca "sein und haben" y copia la conjugación completa en presente.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>Conjuga sein y haben en presente de memoria, 3 veces. Si hay errores, repite hasta lograr cero errores en el tercer intento.</p>`,
+  5: `<h3>VIERNES — Francés · 45 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>Quizlet francés: modo Learn, revisión de las 10 cartas del lunes + agrega 10 nuevas: s'il vous plaît, excusez-moi, comment, pourquoi, où, quand, bien, mal, aujourd'hui, demain.<br>
+    Busca en Spotify: Coffee Break French, Episodio 1. Escúchalo con el transcript si está disponible; anota 5 palabras nuevas.<br>
+    Shadowing: reproduce una frase, pausa y repítela imitando ritmo. Mínimo 10 frases.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>Escribe la presentación en francés que dejaste incompleta el lunes, ahora con las 20 palabras que tienes.</p>`,
+  6: `<h3>SÁBADO — Italiano + Revisión cruzada · 75 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>Italiano (45 min): Quizlet italiano: revisión + 10 palabras nuevas: per favore, scusa, come, perché, dove, quando, bene, male, oggi, domani.<br>
+    Busca en Spotify: Coffee Break Italian, Episodio 1. YouTube: LearnAmo — video intro A1.<br>
+    Revisión cruzada (30 min): sin ayuda, escribe de memoria los 10 pronombres personales en los 3 idiomas, tu presentación en los 3 idiomas y las 5 palabras del podcast de francés y del italiano.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>Trae fotografiada la revisión cruzada completa para evaluación.</p>`,
+  7: `<h3>DOMINGO — Alemán pasivo · 45 min</h3>
+    <p><strong>Contenido:</strong></p>
+    <p>Quizlet alemán: solo revisión, sin cartas nuevas.<br>
+    YouTube: Easy German — cualquier episodio corto para principiantes (solo observa).<br>
+    Música alemana de fondo mientras haces otra cosa: busca en Spotify AnnenMayKantereit.</p>
+    <p><strong>Tarea:</strong></p>
+    <p>No hay tarea escrita; usa el día para recuperar lo que no hiciste durante la semana.</p>`
+};
+
+// Open overlay with day content (first week)
+function openDayInfo(dayNumber) {
+  const content = dayContents[dayNumber];
+  if (!content) return;
+  document.getElementById('phaseOverlayTitle').textContent = `Día ${dayNumber}`;
+  document.getElementById('phaseOverlayBody').innerHTML = content;
+  document.getElementById('phaseOverlay').classList.add('active');
+}
+
+// PHASE INFO OVERLAY
+function openPhaseInfo(phaseIndex) {
+  const cards = document.querySelectorAll('.phase-card');
+  const idx = phaseIndex - 1;
+  if (!cards[idx]) return;
+  const phase = cards[idx];
+  const title = phase.querySelector('.phase-name')?.textContent || `Fase ${phaseIndex}`;
+  const period = phase.querySelector('.phase-period')?.outerHTML || '';
+  const goal = phase.querySelector('.phase-goal')?.outerHTML || '';
+  const targets = phase.querySelector('.phase-targets')?.outerHTML || '';
+  const pills = phase.querySelector('.phase-pills')?.outerHTML || '';
+  document.getElementById('phaseOverlayTitle').textContent = title;
+  document.getElementById('phaseOverlayBody').innerHTML = `${period}${goal}${targets}${pills}`;
+  document.getElementById('phaseOverlay').classList.add('active');
+}
+
+function closePhaseOverlay() {
+  document.getElementById('phaseOverlay').classList.remove('active');
+}
+</script>
+</body>
+</html>
